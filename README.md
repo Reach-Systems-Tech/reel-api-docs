@@ -60,6 +60,7 @@ docs/
 ├── styles.css                  # Shared CSS for online documentation
 ├── scripts.js                  # Shared JavaScript functionality
 ├── icon.png                    # Shared branding asset
+├── reel-command-r-wordmark.svg # Header wordmark (marketing artwork, do not redraw)
 ├── favicon.ico                 # Shared favicon
 ├── .nojekyll                   # Disables Jekyll processing
 ├── index.html                  # Landing page with version list

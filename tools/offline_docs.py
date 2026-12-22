@@ -47,7 +47,7 @@ def build_offline_docs(
         shutil.copy2(openapi_file, package_dir / "openapi.json")
         shutil.copy2(scalar_file, scalar_dir / "api-reference.js")
 
-        for asset in ("icon.png", "favicon.ico"):
+        for asset in ("icon.png", "favicon.ico", "reel-command-r-wordmark.svg"):
             source = docs_dir / asset
             if source.exists():
                 shutil.copy2(source, package_dir / asset)

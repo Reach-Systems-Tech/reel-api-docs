@@ -118,7 +118,9 @@ def render_offline_version_page_html(
         }}
 
         .reach-header {{
-            background: #ff092e;
+            box-sizing: border-box;
+            background: #000;
+            border-bottom: 3px solid #cb2c30;
             color: white;
             padding: 0 20px;
             display: flex;
@@ -143,9 +145,21 @@ def render_offline_version_page_html(
             width: auto;
         }}
 
+        .reach-header-wordmark {{
+            height: 12px;
+            width: auto;
+        }}
+
         .reach-header-title {{
             font-size: 16px;
             font-weight: 500;
+            white-space: nowrap;
+        }}
+
+        @media (max-width: 600px) {{
+            .reach-header-wordmark {{
+                display: none;
+            }}
         }}
 
         body.has-header {{
@@ -173,6 +187,12 @@ def render_offline_version_page_html(
                 src="./icon.png"
                 alt="Reach Systems"
                 class="reach-header-logo"
+                onerror="this.style.display='none'"
+            >
+            <img
+                src="./reel-command-r-wordmark.svg"
+                alt="Reel Command-R"
+                class="reach-header-wordmark"
                 onerror="this.style.display='none'"
             >
             <div class="reach-header-title">
