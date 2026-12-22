@@ -12,10 +12,13 @@ body {
     line-height: 1.6;
 }
 
-/* ── Header bar (used on version pages) ──────────────────────────────────── */
+/* ── Header bar (landing page and every version page) ────────────────────── */
 
+/* Black because the logo's R is always Reach red (#cb2c30). */
 .reach-header {
-    background: #ff092e;
+    box-sizing: border-box;
+    background: #000;
+    border-bottom: 3px solid #cb2c30;
     color: white;
     padding: 0 20px;
     display: flex;
@@ -42,8 +45,22 @@ body {
 }
 
 .reach-header-title {
+    display: flex;
+    align-items: center;
     font-size: 16px;
     font-weight: 500;
+    white-space: nowrap;
+}
+
+/* The wordmark comes from here so version pages already published get it too. */
+.reach-header-title::before {
+    content: "";
+    width: 243px;
+    height: 12px;
+    margin-right: 16px;
+    padding-right: 16px;
+    border-right: 1px solid rgba(255, 255, 255, 0.3);
+    background: url("reel-command-r-wordmark.svg") left center / 243px 12px no-repeat;
 }
 
 .reach-version-select {
@@ -241,7 +258,7 @@ body.has-header .scalar-api-reference .section-container {
     }
 
     body.has-header {
-        padding-top: 80px;
+        padding-top: 86px;
     }
 
     .landing-page {
@@ -250,5 +267,12 @@ body.has-header .scalar-api-reference .section-container {
 
     .landing-container {
         padding: 28px 24px;
+    }
+}
+
+/* The wordmark can't go below 12px tall, so on a phone the R stands alone. */
+@media (max-width: 540px) {
+    .reach-header-title::before {
+        display: none;
     }
 }
