@@ -224,7 +224,7 @@ def render_landing_page_html(cfg: DocConfig) -> str:
 
     <div class="landing-container">
         <h1>{title} Documentation</h1>
-        <p class="subtitle">Cable Reel Control System API Reference</p>
+        <p class="subtitle">Reel Command-R API Reference</p>
 
         <div class="auto-redirect" id="redirect-banner">
             Loading latest version...

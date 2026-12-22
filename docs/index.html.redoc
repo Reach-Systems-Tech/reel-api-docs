@@ -18,7 +18,7 @@
 
     <div class="landing-container">
         <h1>ReelAPI v1 Documentation</h1>
-        <p class="subtitle">Cable Reel Control System API Reference</p>
+        <p class="subtitle">Reel Command-R API Reference</p>
 
         <div class="auto-redirect" id="redirect-banner">
             Loading latest version...
