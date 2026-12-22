@@ -1,6 +1,6 @@
 # Reach Systems Reel API Documentation
 
-This repository hosts the **public API documentation** for the Reach Systems Reel Control System API. The documentation is automatically generated and deployed from the private development repository.
+This repository hosts the **public API documentation** for ReelAPI, the API of Reach Systems' Reel Command-R. The documentation is automatically generated and deployed from the private development repository.
 
 ## For API Clients
 
