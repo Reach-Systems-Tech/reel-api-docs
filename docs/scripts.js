@@ -19,22 +19,6 @@ function populateVersions(versions, currentVersion) {
 }
 
 /**
- * Add a link to the compare page, from this version to the latest one.
- * Added here so version pages already published get it too.
- */
-function addCompareLink(versions, currentVersion) {
-    var select = document.getElementById('version-select');
-    if (!select || versions.length < 2) return;
-
-    var from = currentVersion === versions[0] ? versions[1] : currentVersion;
-    var link = document.createElement('a');
-    link.className = 'reach-offline-download';
-    link.href = '../compare.html?from=' + from + '&to=' + versions[0];
-    link.textContent = 'Compare Versions';
-    select.parentNode.insertBefore(link, select);
-}
-
-/**
  * Navigate to a different version's docs.
  * Uses simple relative navigation: up one level, into the new version folder.
  */
@@ -62,7 +46,6 @@ function loadVersions(currentVersion) {
             })
             .then(function (versions) {
                 populateVersions(versions, currentVersion);
-                addCompareLink(versions, currentVersion);
             })
             .catch(function () {
                 tryNext(i + 1);

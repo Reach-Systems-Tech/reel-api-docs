@@ -250,8 +250,6 @@ def render_landing_page_html(cfg: DocConfig) -> str:
             Loading latest version...
         </div>
 
-        <p><a href="compare.html">Compare two versions</a></p>
-
         <h2>Available Versions</h2>
         <ul class="version-list" id="version-list">
             <li class="loading">Loading versions...</li>
