@@ -10,6 +10,7 @@ The documentation provides:
 
 - **Comprehensive Schema Documentation** - Detailed request/response examples
 - **Version Management** - Access documentation for different API versions
+- **Version Comparison** - See the release notes and spec changes between any two versions
 - **Search Functionality** - Quickly find the endpoints you need
 - **Offline Documentation** - Download a self-contained archive for a specific API version
 
@@ -19,7 +20,8 @@ The documentation provides:
 2. Select the API version you are integrating against
 3. Review the authentication requirements
 4. Explore the available endpoints using the interactive interface
-5. Download the offline documentation archive if you need a local reference copy
+5. Before updating a reel, [compare your version with the new one](https://reach-systems-tech.github.io/reel-api-docs/compare.html)
+6. Download the offline documentation archive if you need a local reference copy
 
 ### Offline Documentation
 
@@ -65,7 +67,14 @@ docs/
 ├── .nojekyll                   # Disables Jekyll processing
 ├── index.html                  # Landing page with version list
 ├── versions.json               # Master list of available versions
+├── compare.html                # Compare page: notes and changes between two versions
+├── compare.js                  # Compare page logic
+├── release-notes.json          # Release notes of every version, for the compare page
 ├── vendor/
+│   ├── api-smart-diff/         # Vendored OpenAPI diff library (MIT)
+│   │   ├── VERSION
+│   │   ├── LICENSE
+│   │   └── api-smart-diff.min.js
 │   └── scalar/
 │       ├── VERSION             # Vendored Scalar version
 │       └── api-reference.js    # Scalar standalone browser bundle
@@ -75,6 +84,18 @@ docs/
     ├── index.html              # Scalar documentation page
     └── openapi.json            # OpenAPI specification
 ```
+
+### Compare Page
+
+`docs/compare.html?from=1.3.20&to=1.6.2` compares two published versions in the browser. It loads both `openapi.json` files and finds the changes with the vendored [api-smart-diff](https://github.com/udamir/api-smart-diff), and lists the release notes of every version in between.
+
+The notes are written in the private repository (`app/api/doc_spec/release_notes.yaml`) and arrive in each `openapi.json` as `x-release-notes`. Publishing copies them from the newest spec into `docs/release-notes.json`:
+
+```bash
+python3 -m tools.release_notes --docs-dir docs
+```
+
+To try the page locally, run `python3 -m http.server -d docs` and open <http://localhost:8000/compare.html>.
 
 ### Generating an Offline Archive Locally
 

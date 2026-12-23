@@ -74,6 +74,9 @@ jobs:
             --docs-dir docs \
             --version "${{ steps.vars.outputs.version }}"
 
+      - name: Update release-notes.json
+        run: python3 -m tools.release_notes --docs-dir docs
+
       - name: Commit and push
         shell: bash
         run: |

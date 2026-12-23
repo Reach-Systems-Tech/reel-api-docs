@@ -1,0 +1,775 @@
+[
+  {
+    "version": "1.6.2",
+    "date": "2026-12-22",
+    "breaking_only": false,
+    "notes": [
+      {
+        "type": "changed",
+        "breaking": false,
+        "summary": "The product name in the setup certificate and the API documentation is Reel Command-R. Endpoints are unchanged.",
+        "endpoints": [
+          "GET /api/v1/setup/certificate"
+        ]
+      },
+      {
+        "type": "fixed",
+        "breaking": false,
+        "summary": "A software update no longer sends a reel that finished setup back into setup.",
+        "endpoints": [
+          "GET /api/v1/setup/status",
+          "GET /api/v1/reel/info"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "1.6.1",
+    "date": "2026-12-21",
+    "breaking_only": false,
+    "notes": [
+      {
+        "type": "changed",
+        "breaking": true,
+        "summary": "A moving reel stops when its cable or motor encoder stops answering. While the cable encoder is lost, go-to, cable calibration and cable position changes are refused. While the motor encoder is lost, PID calibration is refused.",
+        "action": "Check is_cable_encoder_lost and is_motor_encoder_lost in the heartbeat, and handle the new stop origin encoder_lost.",
+        "endpoints": [
+          "PUT /api/v1/reel/go-to-position",
+          "POST /api/v1/reel/calibration/start",
+          "POST /api/v1/reel/pid-calibration/start"
+        ]
+      },
+      {
+        "type": "added",
+        "breaking": false,
+        "summary": "The heartbeat reports a lost encoder and why (is_cable_encoder_lost, is_motor_encoder_lost and their reasons), plus the motor encoder count and speed.",
+        "endpoints": [
+          "GET /api/v1/reel/heartbeat"
+        ]
+      },
+      {
+        "type": "added",
+        "breaking": false,
+        "summary": "The status LED has a selectable color profile. Any login can change it.",
+        "endpoints": [
+          "GET /api/v1/hardware/status_rgb_led/config",
+          "PATCH /api/v1/hardware/status_rgb_led/config"
+        ]
+      },
+      {
+        "type": "added",
+        "breaking": false,
+        "summary": "Zoned Power Sheave profiles can use the Power Sheave cable count to pick the zone (position_source). The polling and update intervals can go down to 0.02 s.",
+        "endpoints": [
+          "PATCH /api/v1/power-sheave/config"
+        ]
+      },
+      {
+        "type": "added",
+        "breaking": false,
+        "summary": "Health responses include simulated, which is true only when the API runs without reel hardware.",
+        "endpoints": [
+          "GET /api/v1/health",
+          "GET /api/v1/health/detailed"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "1.6.0",
+    "date": "2026-12-17",
+    "breaking_only": false,
+    "notes": [
+      {
+        "type": "fixed",
+        "breaking": true,
+        "summary": "A go-to target inside the zero point gutter is refused while the reel safeguards and the zero point safeguard are on. It was accepted before, and the safeguard then stopped the move.",
+        "action": "Keep go-to targets at or above zero_point_gutter.",
+        "endpoints": [
+          "PUT /api/v1/reel/go-to-position"
+        ]
+      },
+      {
+        "type": "changed",
+        "breaking": false,
+        "summary": "If the reel hardware fails to start, the API still runs in a degraded mode. Health returns 200 with the status degraded and a list of faults, and endpoints that need the reel return 503.",
+        "endpoints": [
+          "GET /api/v1/health",
+          "GET /api/v1/health/detailed"
+        ]
+      },
+      {
+        "type": "added",
+        "breaking": false,
+        "summary": "A sys admin can retry a failed hardware start without restarting the API.",
+        "endpoints": [
+          "POST /api/v1/hardware/retry-init"
+        ]
+      },
+      {
+        "type": "changed",
+        "breaking": false,
+        "summary": "During setup, the heartbeat, movement, latch and calibration endpoints return 503 with Retry-After: 1 for the few seconds the hardware takes to start.",
+        "endpoints": [
+          "GET /api/v1/reel/heartbeat",
+          "PUT /api/v1/reel/wind",
+          "PUT /api/v1/reel/unwind",
+          "PUT /api/v1/reel/go-to-position"
+        ]
+      },
+      {
+        "type": "changed",
+        "breaking": false,
+        "summary": "A coordinated move stops both devices if the paired Power Sheave refuses or fails its part. The stop origin is power_sheave_refused.",
+        "endpoints": [
+          "PUT /api/v1/reel/wind",
+          "PUT /api/v1/reel/unwind",
+          "PUT /api/v1/reel/speed",
+          "PUT /api/v1/reel/go-to-position"
+        ]
+      },
+      {
+        "type": "changed",
+        "breaking": false,
+        "summary": "Setup has two more phases, calibration and certificate_archive, which can appear as the current phase.",
+        "endpoints": [
+          "GET /api/v1/setup/status",
+          "GET /api/v1/reel/info"
+        ]
+      },
+      {
+        "type": "added",
+        "breaking": false,
+        "summary": "Heartbeat diagnostics show how each client is polling and recent gaps or slow requests.",
+        "endpoints": [
+          "GET /api/v1/diagnostics/heartbeat"
+        ]
+      },
+      {
+        "type": "fixed",
+        "breaking": false,
+        "summary": "Emergency stop requests no longer wait for an unreachable Power Sheave before they answer.",
+        "endpoints": []
+      },
+      {
+        "type": "fixed",
+        "breaking": false,
+        "summary": "Reversing a jog while one is running no longer ends the new jog early.",
+        "endpoints": [
+          "PUT /api/v1/reel/jog"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "1.5.43",
+    "date": "2026-12-08",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.42",
+    "date": "2026-12-02",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.41",
+    "date": "2026-12-01",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.40",
+    "date": "2026-11-26",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.39",
+    "date": "2026-11-25",
+    "breaking_only": true,
+    "notes": [
+      {
+        "type": "changed",
+        "breaking": true,
+        "summary": "The brake endpoints are now the latch endpoints. The old /reel/brake and /hardware/brake paths return 404.",
+        "action": "Use /reel/latch and /hardware/latch/config instead. In the heartbeat, read reel_state.latch; reel_state.brake is a deprecated copy.",
+        "endpoints": [
+          "PUT /api/v1/reel/brake/engage",
+          "PUT /api/v1/reel/brake/disengage",
+          "PUT /api/v1/reel/brake/extend",
+          "PUT /api/v1/reel/brake/retract",
+          "PUT /api/v1/reel/brake/stop",
+          "GET /api/v1/hardware/brake/config",
+          "PATCH /api/v1/hardware/brake/config"
+        ]
+      },
+      {
+        "type": "removed",
+        "breaking": true,
+        "summary": "The dual_solenoid brake type is no longer supported.",
+        "action": "Stop sending the type dual_solenoid.",
+        "endpoints": [
+          "PATCH /api/v1/hardware/brake/config"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "1.5.38",
+    "date": "2026-11-23",
+    "breaking_only": true,
+    "notes": [
+      {
+        "type": "changed",
+        "breaking": true,
+        "summary": "Disengaging the brake returns 409 while the emergency stop is active.",
+        "action": "Release the emergency stop first, and handle the 409.",
+        "endpoints": [
+          "PUT /api/v1/reel/brake/disengage"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "1.5.37",
+    "date": "2026-11-17",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.36",
+    "date": "2026-10-30",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.35",
+    "date": "2026-10-27",
+    "breaking_only": true,
+    "notes": [
+      {
+        "type": "fixed",
+        "breaking": true,
+        "summary": "The heartbeat timestamp is UTC with a trailing Z. It had no UTC offset before.",
+        "action": "Accept the trailing Z if you parse the timestamp with a fixed format.",
+        "endpoints": [
+          "GET /api/v1/reel/heartbeat"
+        ]
+      },
+      {
+        "type": "changed",
+        "breaking": true,
+        "summary": "Wind, unwind and go-to are refused while the reel cannot trust its cable position, for example after a failed position restore at startup. The response has error set to true.",
+        "action": "Check reel_state.is_cable_position_untrusted in the heartbeat. Jog still works, and setting or zeroing the cable position clears it.",
+        "endpoints": [
+          "PUT /api/v1/reel/wind",
+          "PUT /api/v1/reel/unwind",
+          "PUT /api/v1/reel/go-to-position"
+        ]
+      },
+      {
+        "type": "fixed",
+        "breaking": true,
+        "summary": "With always_enable_remote_control on, API moves now follow the position safeguards, deceleration and the heartbeat watchdog. They were skipped before if the pendant was not in remote.",
+        "action": "If the heartbeat watchdog is on, keep polling the heartbeat while the reel moves, or the reel stops.",
+        "endpoints": [
+          "PUT /api/v1/reel/wind",
+          "PUT /api/v1/reel/unwind",
+          "PUT /api/v1/reel/go-to-position"
+        ]
+      },
+      {
+        "type": "changed",
+        "breaking": true,
+        "summary": "With always_enable_remote_control on, the heartbeat always reports is_remote_active as true, and pendant wind, unwind and speed commands are refused.",
+        "action": "Do not use is_remote_active to tell whether the pendant is in remote on such a reel.",
+        "endpoints": [
+          "GET /api/v1/reel/heartbeat"
+        ]
+      },
+      {
+        "type": "changed",
+        "breaking": true,
+        "summary": "Stop reasons no longer use the origin safety_controller. The cause has its own origin, such as cable_position_untrusted.",
+        "action": "Replace any check for safety_controller with the specific origins.",
+        "endpoints": [
+          "GET /api/v1/reel/heartbeat"
+        ]
+      },
+      {
+        "type": "fixed",
+        "breaking": true,
+        "summary": "Jog in the wind direction is refused while a reed switch in the limit hold role is closed.",
+        "action": "Handle the refusal, or unwind off the limit first.",
+        "endpoints": [
+          "PUT /api/v1/reel/jog"
+        ]
+      },
+      {
+        "type": "changed",
+        "breaking": true,
+        "summary": "Turning on the Power Sheave configuration returns 409 while no device is paired.",
+        "action": "Pair the device before enabling it.",
+        "endpoints": [
+          "PATCH /api/v1/power-sheave/config"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "1.5.33",
+    "date": "2026-10-07",
+    "breaking_only": true,
+    "notes": [
+      {
+        "type": "changed",
+        "breaking": true,
+        "summary": "Hardware verification is now field verification. The old /hardware-verification paths were removed.",
+        "action": "Use the same paths under /field-verification.",
+        "endpoints": [
+          "GET /api/v1/hardware-verification",
+          "GET /api/v1/hardware-verification/{slug}",
+          "POST /api/v1/hardware-verification/{slug}/complete",
+          "PATCH /api/v1/hardware-verification/{slug}/reversal",
+          "PATCH /api/v1/hardware-verification/{slug}/requirement"
+        ]
+      },
+      {
+        "type": "changed",
+        "breaking": true,
+        "summary": "In the reel settings, hardware_verification is renamed to field_verification.",
+        "action": "Read field_verification instead.",
+        "endpoints": [
+          "GET /api/v1/reel/settings",
+          "PUT /api/v1/reel/settings"
+        ]
+      },
+      {
+        "type": "changed",
+        "breaking": true,
+        "summary": "The setup phase hardware_verification is renamed to factory_verification, and hardware_verification_complete to factory_verification_complete.",
+        "action": "Use the new names.",
+        "endpoints": [
+          "GET /api/v1/setup/status",
+          "GET /api/v1/reel/info",
+          "GET /api/v1/setup/workflow/{phase}"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "1.5.32",
+    "date": "2026-10-06",
+    "breaking_only": true,
+    "notes": [
+      {
+        "type": "changed",
+        "breaking": true,
+        "summary": "The Power Sheave configuration ignores changes to pairing identity fields.",
+        "action": "Change a pairing with the pairing endpoints under /power-sheave/pair.",
+        "endpoints": [
+          "PATCH /api/v1/power-sheave/config"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "1.5.31",
+    "date": "2026-10-02",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.30",
+    "date": "2026-10-01",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.29",
+    "date": "2026-09-29",
+    "breaking_only": true,
+    "notes": [
+      {
+        "type": "changed",
+        "breaking": true,
+        "summary": "On reels with a Motoron motor driver and a supply above 15 V, such as 24 V, the same speed percentage now drives the motor at about twice the previous power.",
+        "action": "Check the speeds your software sends on these reels before running with a load.",
+        "endpoints": [
+          "PUT /api/v1/reel/wind",
+          "PUT /api/v1/reel/unwind",
+          "PUT /api/v1/reel/speed",
+          "PUT /api/v1/reel/go-to-position",
+          "PUT /api/v1/reel/jog"
+        ]
+      },
+      {
+        "type": "removed",
+        "breaking": true,
+        "summary": "The motoron_speed_boost setting is removed. The API ignores it if it is still sent.",
+        "action": "Stop reading and sending motoron_speed_boost.",
+        "endpoints": [
+          "GET /api/v1/reel/settings",
+          "PUT /api/v1/reel/settings"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "1.5.28",
+    "date": "2026-09-16",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.27",
+    "date": "2026-09-16",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.26",
+    "date": "2026-09-14",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.25",
+    "date": "2026-09-11",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.24",
+    "date": "2026-09-09",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.23",
+    "date": "2026-09-03",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.22",
+    "date": "2026-09-02",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.21",
+    "date": "2026-09-01",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.20",
+    "date": "2026-08-14",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.19",
+    "date": "2026-08-13",
+    "breaking_only": true,
+    "notes": [
+      {
+        "type": "changed",
+        "breaking": true,
+        "summary": "The brake setting stall_timeout_ms is split into engage_stall_timeout_ms and disengage_stall_timeout_ms.",
+        "action": "Send the two new settings.",
+        "endpoints": [
+          "PUT /api/v1/reel/settings"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "1.5.18",
+    "date": "2026-08-12",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.17",
+    "date": "2026-08-07",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.16",
+    "date": "2026-08-06",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.15",
+    "date": "2026-08-04",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.14",
+    "date": "2026-08-01",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.13",
+    "date": "2026-08-01",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.12",
+    "date": "2026-07-31",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.11",
+    "date": "2026-07-31",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.10",
+    "date": "2026-07-28",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.9",
+    "date": "2026-07-28",
+    "breaking_only": true,
+    "notes": [
+      {
+        "type": "changed",
+        "breaking": true,
+        "summary": "zero_point_reset in the reel settings is an object with enabled, zero_on_open and zero_on_close. It was true or false.",
+        "action": "Send and read the object. The old true matches enabled and zero_on_open set to true.",
+        "endpoints": [
+          "GET /api/v1/reel/settings",
+          "PUT /api/v1/reel/settings"
+        ]
+      },
+      {
+        "type": "changed",
+        "breaking": true,
+        "summary": "Only the Power Sheave service account can report a remote stop. Other logins get 403.",
+        "action": "Stop the reel with PUT /api/v1/reel/stop instead.",
+        "endpoints": [
+          "POST /api/v1/power-sheave/remote-stop"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "1.5.8",
+    "date": "2026-07-20",
+    "breaking_only": true,
+    "notes": [
+      {
+        "type": "removed",
+        "breaking": true,
+        "summary": "The Power Sheave event stream is removed.",
+        "action": "Poll GET /api/v1/power-sheave/status or the heartbeat instead.",
+        "endpoints": [
+          "GET /api/v1/power-sheave/events/stream"
+        ]
+      },
+      {
+        "type": "changed",
+        "breaking": true,
+        "summary": "Changing the brake configuration needs the brake type in the request. It returns 409 if that is not the installed type.",
+        "action": "Send type with the installed brake type.",
+        "endpoints": [
+          "PATCH /api/v1/hardware/brake/config"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "1.5.7",
+    "date": "2026-07-15",
+    "breaking_only": true,
+    "notes": [
+      {
+        "type": "removed",
+        "breaking": true,
+        "summary": "The step-by-step setup endpoints are replaced by the setup workflow.",
+        "action": "Use the endpoints under /api/v1/setup/workflow.",
+        "endpoints": [
+          "GET /api/v1/setup/current_step",
+          "POST /api/v1/setup/step",
+          "GET /api/v1/setup/functional_verification/live",
+          "POST /api/v1/setup/functional_verification/live/start",
+          "POST /api/v1/setup/functional_verification/live/cancel"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "1.5.6",
+    "date": "2026-07-14",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.5",
+    "date": "2026-07-08",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.4",
+    "date": "2026-06-30",
+    "breaking_only": true,
+    "notes": [
+      {
+        "type": "removed",
+        "breaking": true,
+        "summary": "loop_control_mode is removed from the reel settings and the heartbeat.",
+        "action": "Stop reading loop_control_mode.",
+        "endpoints": [
+          "GET /api/v1/reel/settings",
+          "PUT /api/v1/reel/settings",
+          "GET /api/v1/reel/heartbeat"
+        ]
+      },
+      {
+        "type": "changed",
+        "breaking": true,
+        "summary": "The safeguard setting max_tether_length_enabled is renamed to max_cable_length_enabled.",
+        "action": "Use the new name. The API ignores the old one, so the safeguard would not change.",
+        "endpoints": [
+          "GET /api/v1/reel/settings",
+          "PUT /api/v1/reel/settings"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "1.5.3",
+    "date": "2026-06-24",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.2",
+    "date": "2026-06-23",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.1",
+    "date": "2026-06-23",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.5.0",
+    "date": "2026-06-17",
+    "breaking_only": true,
+    "notes": [
+      {
+        "type": "changed",
+        "breaking": true,
+        "summary": "Go-to is refused while a hardware verification that affects it is required.",
+        "action": "Complete the required verification first. GET /api/v1/hardware-verification lists them.",
+        "endpoints": [
+          "PUT /api/v1/reel/go-to-position"
+        ]
+      },
+      {
+        "type": "changed",
+        "breaking": true,
+        "summary": "The motor encoder direction endpoint is replaced by one that covers every direction.",
+        "action": "Use PATCH /api/v1/hardware-verification/{slug}/reversal.",
+        "endpoints": [
+          "PATCH /api/v1/hardware-verification/motor-encoder-direction"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "1.4.3",
+    "date": "2026-06-08",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.4.2",
+    "date": "2026-06-05",
+    "breaking_only": true,
+    "notes": [
+      {
+        "type": "changed",
+        "breaking": true,
+        "summary": "On reels with a RoboClaw motor encoder, the first start on this version turns Active Position Hold off. It cannot be turned on until the motor encoder direction is verified.",
+        "action": "Verify the direction, then turn Active Position Hold back on.",
+        "endpoints": [
+          "PUT /api/v1/reel/settings"
+        ]
+      },
+      {
+        "type": "changed",
+        "breaking": true,
+        "summary": "The docking setting motor_speed is split into dock_motor_speed and undock_motor_speed.",
+        "action": "Send the two new settings.",
+        "endpoints": [
+          "PATCH /api/v1/plugins/{plugin_id}/settings"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "1.4.1",
+    "date": "2026-05-20",
+    "breaking_only": true,
+    "notes": []
+  },
+  {
+    "version": "1.4.0",
+    "date": "2026-05-19",
+    "breaking_only": true,
+    "notes": [
+      {
+        "type": "removed",
+        "breaking": true,
+        "summary": "The Power Sheave plugin and its endpoints are removed. Power Sheave support returns in 1.5.0 under /api/v1/power-sheave.",
+        "action": "Move to the /api/v1/power-sheave endpoints.",
+        "endpoints": [
+          "GET /api/v1/plugins/power_sheave/",
+          "GET /api/v1/plugins/power_sheave/status",
+          "POST /api/v1/plugins/power_sheave/enable",
+          "POST /api/v1/plugins/power_sheave/disable",
+          "PATCH /api/v1/plugins/power_sheave/settings",
+          "GET /api/v1/plugins/power_sheave/network",
+          "PUT /api/v1/plugins/power_sheave/network"
+        ]
+      },
+      {
+        "type": "removed",
+        "breaking": true,
+        "summary": "The SVP docking plugin is removed.",
+        "action": "Use the docking mechanism plugin.",
+        "endpoints": [
+          "PATCH /api/v1/plugins/{plugin_id}/settings"
+        ]
+      },
+      {
+        "type": "changed",
+        "breaking": true,
+        "summary": "Starting a cable calibration is refused while the command lockout is on.",
+        "action": "Turn the command lockout off first.",
+        "endpoints": [
+          "POST /api/v1/reel/calibration/start"
+        ]
+      }
+    ]
+  }
+]

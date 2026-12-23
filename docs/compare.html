@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare versions - ReelAPI v1</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+</head>
+<body class="has-header compare-page">
+    <div class="reach-header">
+        <div class="reach-header-left">
+            <img
+                src="icon.png"
+                alt="Reach Systems"
+                class="reach-header-logo"
+                onerror="this.style.display='none'"
+            >
+            <div class="reach-header-title">ReelAPI v1 Documentation</div>
+        </div>
+        <div class="reach-header-actions">
+            <a class="reach-offline-download" href="./">All Versions</a>
+        </div>
+    </div>
+
+    <main class="cmp">
+        <h1>Compare versions</h1>
+        <div class="cmp-controls">
+            <label>Your version <select id="from"></select></label>
+            <label>Compare with <select id="to"></select></label>
+            <label class="cmp-check"><input type="checkbox" id="breaking-only"> Breaking changes only</label>
+            <label class="cmp-check"><input type="checkbox" id="show-text"> Show changes to descriptions and examples</label>
+        </div>
+        <p class="cmp-summary" id="summary" role="status">Loading versions…</p>
+        <section id="release-notes"></section>
+        <section id="spec-changes"></section>
+    </main>
+
+    <script src="vendor/api-smart-diff/api-smart-diff.min.js"></script>
+    <script src="compare.js"></script>
+    <script>
+        setupComparePage();
+    </script>
+</body>
+</html>

@@ -238,6 +238,224 @@ body.has-header .scalar-api-reference .section-container {
     font-size: 14px;
 }
 
+/* ── Compare page ────────────────────────────────────────────────────────── */
+
+.compare-page {
+    background: #fafafa;
+    color: #222;
+}
+
+.cmp {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 28px 24px 60px;
+}
+
+.cmp h1 {
+    font-size: 26px;
+    margin: 0 0 16px;
+}
+
+.cmp h2 {
+    font-size: 20px;
+    margin: 36px 0 8px;
+}
+
+.cmp h3 {
+    font-size: 16px;
+    margin: 22px 0 8px;
+}
+
+.cmp h3 small {
+    color: #666;
+    font-weight: 400;
+    margin-left: 8px;
+}
+
+.cmp p {
+    margin: 0 0 6px;
+}
+
+.cmp code {
+    font: 13px ui-monospace, Menlo, Consolas, monospace;
+    overflow-wrap: anywhere;
+}
+
+.cmp ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.cmp-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px 20px;
+}
+
+.cmp-controls label {
+    display: grid;
+    gap: 4px;
+    color: #555;
+    font-size: 13px;
+}
+
+.cmp-controls label.cmp-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #222;
+    font-size: 14px;
+    padding: 8px 0;
+}
+
+.cmp-controls select {
+    background: white;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    color: #222;
+    font: inherit;
+    font-size: 15px;
+    min-width: 130px;
+    padding: 8px 10px;
+}
+
+.cmp .cmp-summary {
+    margin-top: 20px;
+}
+
+.cmp-hint {
+    color: #555;
+    font-size: 14px;
+}
+
+.cmp-note,
+.cmp-row {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    padding: 10px 14px;
+}
+
+.cmp-note {
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    gap: 14px;
+}
+
+.cmp-note-breaking {
+    border-color: #d98a8c;
+}
+
+.cmp-tags {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    font-size: 13px;
+}
+
+.cmp-type {
+    color: #444;
+    font-weight: 500;
+}
+
+.cmp-badge,
+.cmp-badge-quiet {
+    border-radius: 3px;
+    font-weight: 500;
+    padding: 0 7px;
+}
+
+.cmp-badge {
+    background: #cb2c30;
+    color: white;
+}
+
+.cmp-badge-quiet {
+    background: #eee;
+    color: #444;
+}
+
+.cmp-endpoints {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 18px;
+}
+
+.cmp-get { color: #176b3a; }
+.cmp-put { color: #8a5200; }
+.cmp-post { color: #1f5fa8; }
+.cmp-patch { color: #5b3ea8; }
+.cmp-delete { color: #a51f23; }
+
+li.cmp-row,
+.cmp-row summary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 18px;
+}
+
+.cmp-row summary {
+    cursor: pointer;
+}
+
+.cmp-row summary::before {
+    color: #555;
+    content: "\25B8";
+    margin-right: -8px;
+}
+
+.cmp-row[open] summary::before {
+    content: "\25BE";
+}
+
+.cmp-row summary .cmp-endpoint {
+    flex: 1;
+}
+
+.cmp-row-note {
+    color: #555;
+    font-size: 13px;
+}
+
+.cmp-row ul {
+    margin-top: 6px;
+}
+
+.cmp-row ul li {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    gap: 10px;
+    border-top: 1px solid #eee;
+    font-size: 14px;
+    padding: 5px 0;
+}
+
+.cmp-level {
+    color: #555;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.cmp-level-breaking { color: #a51f23; }
+.cmp-level-risky { color: #8a5200; }
+
+@media (max-width: 600px) {
+    .cmp-note {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .cmp-tags {
+        flex-direction: row;
+        gap: 10px;
+    }
+}
+
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 
 @media (max-width: 768px) {
