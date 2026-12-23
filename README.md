@@ -65,7 +65,14 @@ docs/
 ├── .nojekyll                   # Disables Jekyll processing
 ├── index.html                  # Landing page with version list
 ├── versions.json               # Master list of available versions
+├── compare.html                # Compare page: notes and changes between two versions
+├── compare.js                  # Compare page logic
+├── release-notes.json          # Release notes of every version, for the compare page
 ├── vendor/
+│   ├── api-smart-diff/         # Vendored OpenAPI diff library (MIT)
+│   │   ├── VERSION
+│   │   ├── LICENSE
+│   │   └── api-smart-diff.min.js
 │   └── scalar/
 │       ├── VERSION             # Vendored Scalar version
 │       └── api-reference.js    # Scalar standalone browser bundle
@@ -75,6 +82,20 @@ docs/
     ├── index.html              # Scalar documentation page
     └── openapi.json            # OpenAPI specification
 ```
+
+### Compare Page
+
+`docs/compare.html?from=1.3.20&to=1.6.2` compares two published versions in the browser. It loads both `openapi.json` files and finds the changes with the vendored [api-smart-diff](https://github.com/udamir/api-smart-diff), and lists the release notes of every version in between.
+
+Nothing on the site links to the page yet, and it asks search engines not to list it. Anyone with the address can open it.
+
+The notes are written in the private repository (`app/api/doc_spec/release_notes.yaml`) and arrive in each `openapi.json` as `x-release-notes`. Publishing copies them from the newest spec into `docs/release-notes.json`:
+
+```bash
+python3 -m tools.release_notes --docs-dir docs
+```
+
+To try the page locally, run `python3 -m http.server -d docs` and open <http://localhost:8000/compare.html>.
 
 ### Generating an Offline Archive Locally
 
