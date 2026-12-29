@@ -254,10 +254,66 @@ body.has-header .scalar-api-reference .section-container {
     padding: 0 12px;
 }
 
-.landing input {
+.landing-combo {
     flex: 1 1 180px;
     max-width: 260px;
     min-width: 0;
+    position: relative;
+}
+
+.landing input {
+    padding-right: 40px;
+    width: 100%;
+}
+
+.landing .landing-arrow {
+    background: none;
+    border: 0;
+    padding: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 40px;
+}
+
+.landing-arrow::before {
+    border-bottom: 2px solid var(--page-text);
+    border-right: 2px solid var(--page-text);
+    content: "";
+    display: block;
+    height: 7px;
+    margin: -4px auto 0;
+    transform: rotate(45deg);
+    width: 7px;
+}
+
+.landing-combo ul {
+    background: var(--page-card);
+    border: 1px solid var(--page-control);
+    border-radius: 4px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+    left: 0;
+    list-style: none;
+    margin: 4px 0 0;
+    max-height: 260px;
+    overflow-y: auto;
+    padding: 4px 0;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 10;
+}
+
+.landing-combo li {
+    cursor: pointer;
+    font-size: 15px;
+    padding: 6px 12px;
+}
+
+.landing-combo li:hover,
+.landing-combo li[aria-selected] {
+    background: var(--page-raised);
 }
 
 .landing button {
@@ -323,7 +379,7 @@ body.has-header .scalar-api-reference .section-container {
         margin: 8px 0 0;
     }
 
-    .landing input {
+    .landing-combo {
         max-width: none;
     }
 
