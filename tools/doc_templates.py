@@ -253,8 +253,13 @@ def render_landing_page_html(cfg: DocConfig) -> str:
         <section>
             <h2>Open another version</h2>
             <form id="open-version" novalidate>
-                <input list="versions" placeholder="Type or pick, e.g. 1.3.20" aria-label="Version to open"
-                    aria-describedby="open-version-error" autocomplete="off" spellcheck="false">
+                <div class="landing-combo">
+                    <input placeholder="Type or pick, e.g. 1.3.20" aria-label="Version to open" aria-describedby="open-version-error"
+                        role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="open-version-list"
+                        autocomplete="off" spellcheck="false">
+                    <button type="button" class="landing-arrow" tabindex="-1" aria-label="Show versions"></button>
+                    <ul id="open-version-list" role="listbox" aria-label="Versions" hidden></ul>
+                </div>
                 <button>Open</button>
             </form>
             <p class="landing-error" id="open-version-error" role="alert"></p>
@@ -264,8 +269,13 @@ def render_landing_page_html(cfg: DocConfig) -> str:
             <h2>Updating a reel?</h2>
             <p class="landing-hint">See the release notes and API changes between your version and the latest.</p>
             <form id="compare" novalidate>
-                <input list="versions" placeholder="Your version" aria-label="Your version"
-                    aria-describedby="compare-error" autocomplete="off" spellcheck="false">
+                <div class="landing-combo">
+                    <input placeholder="Type or pick yours" aria-label="Your version" aria-describedby="compare-error"
+                        role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="compare-list"
+                        autocomplete="off" spellcheck="false">
+                    <button type="button" class="landing-arrow" tabindex="-1" aria-label="Show versions"></button>
+                    <ul id="compare-list" role="listbox" aria-label="Versions" hidden></ul>
+                </div>
                 <button>Compare</button>
             </form>
             <p class="landing-error" id="compare-error" role="alert"></p>
@@ -280,8 +290,6 @@ def render_landing_page_html(cfg: DocConfig) -> str:
             <ul class="landing-notes" id="latest-notes"></ul>
             <a class="landing-link" id="latest-notes-link" href="compare.html">All changes in this version</a>
         </section>
-
-        <datalist id="versions"></datalist>
     </main>
 
     <script src="scripts.js"></script>

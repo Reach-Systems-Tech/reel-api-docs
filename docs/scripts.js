@@ -114,12 +114,120 @@ function findVersion(typed, versions) {
 }
 
 /**
+ * The list under a version box. The arrow or a click in the box opens it with
+ * every version, typing narrows it, and picking one fills the box. Browsers
+ * can do this with <datalist>, but Firefox shows no arrow for it.
+ */
+function setupVersionList(combo, versions) {
+    var input = combo.querySelector('input');
+    var arrow = combo.querySelector('button');
+    var list = combo.querySelector('ul');
+    var active = -1;
+
+    function setActive(index) {
+        if (list.children[active]) list.children[active].removeAttribute('aria-selected');
+        active = index;
+        var option = list.children[active];
+        if (!option) {
+            input.removeAttribute('aria-activedescendant');
+            return;
+        }
+        option.setAttribute('aria-selected', 'true');
+        input.setAttribute('aria-activedescendant', option.id);
+        /* Not scrollIntoView(), which can scroll the page too. */
+        if (option.offsetTop < list.scrollTop) {
+            list.scrollTop = option.offsetTop;
+        } else if (option.offsetTop + option.offsetHeight > list.scrollTop + list.clientHeight) {
+            list.scrollTop = option.offsetTop + option.offsetHeight - list.clientHeight;
+        }
+    }
+
+    function close() {
+        list.hidden = true;
+        input.setAttribute('aria-expanded', 'false');
+        setActive(-1);
+    }
+
+    function open(shown) {
+        list.replaceChildren();
+        shown.forEach(function (version, i) {
+            var option = document.createElement('li');
+            option.id = list.id + '-' + i;
+            option.setAttribute('role', 'option');
+            option.textContent = version;
+            list.append(option);
+        });
+        list.hidden = !shown.length;
+        input.setAttribute('aria-expanded', String(!list.hidden));
+        list.scrollTop = 0;
+        setActive(shown.indexOf(input.value.trim()));
+    }
+
+    function pick(option) {
+        input.value = option.textContent;
+        input.dispatchEvent(new Event('input'));
+        close();
+    }
+
+    input.addEventListener('click', function () {
+        if (list.hidden) open(versions);
+    });
+    input.addEventListener('input', function () {
+        var typed = input.value.trim().replace(/^v/i, '');
+        open(versions.filter(function (v) {
+            return v.indexOf(typed) === 0;
+        }));
+    });
+    input.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            if (list.hidden) {
+                open(versions);
+                if (active < 0) setActive(0);
+                return;
+            }
+            var step = event.key === 'ArrowDown' ? 1 : -1;
+            setActive(Math.max(0, Math.min(list.children.length - 1, active + step)));
+        } else if (event.key === 'Enter' && !list.hidden && active >= 0) {
+            /* A version typed in full submits; one picked with the arrow keys fills the box. */
+            if (list.children[active].textContent !== input.value.trim()) {
+                event.preventDefault();
+                pick(list.children[active]);
+            }
+        } else if (event.key === 'Escape') {
+            close();
+        }
+    });
+    input.addEventListener('blur', close);
+
+    /* Keep the focus in the box, so blur doesn't close the list first. */
+    [arrow, list].forEach(function (node) {
+        node.addEventListener('mousedown', function (event) {
+            event.preventDefault();
+        });
+    });
+    arrow.addEventListener('click', function () {
+        if (!list.hidden) {
+            close();
+            return;
+        }
+        input.focus();
+        open(versions);
+    });
+    list.addEventListener('click', function (event) {
+        var option = event.target.closest('li');
+        if (option) pick(option);
+    });
+}
+
+/**
  * Wire up a version form: go(version) returns the address to open, or
  * {error} to show under the box.
  */
 function setupVersionForm(formId, versions, go) {
     var form = document.getElementById(formId);
     var input = form.querySelector('input');
+    setupVersionList(form.querySelector('.landing-combo'), versions);
     var error = document.getElementById(formId + '-error');
 
     function showError(text) {
@@ -189,11 +297,6 @@ function setupLandingPage() {
             var button = document.getElementById('open-latest');
             button.href = latest + '/';
             button.textContent = 'Open ' + latest + ' (latest)';
-
-            var options = document.getElementById('versions');
-            versions.forEach(function (v) {
-                options.append(new Option(v, v));
-            });
 
             setupVersionForm('open-version', versions, function (version) {
                 return version + '/';
