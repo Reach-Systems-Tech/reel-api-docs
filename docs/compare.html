@@ -7,6 +7,21 @@
     <meta name="robots" content="noindex">
     <title>Compare versions - ReelAPI v1</title>
     <link rel="stylesheet" href="styles.css">
+    <script>
+        // Light or dark as on the version pages: Scalar keeps the reader's choice in
+        // localStorage under colorMode, and follows the system without one.
+        (function () {
+            var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+            function applyColorMode() {
+                var saved = null;
+                try { saved = localStorage.getItem('colorMode'); } catch (e) { /* storage blocked */ }
+                var dark = saved === 'dark' || (saved !== 'light' && systemDark.matches);
+                document.documentElement.className = dark ? 'dark-mode' : 'light-mode';
+            }
+            applyColorMode();
+            systemDark.addEventListener('change', applyColorMode);
+        })();
+    </script>
     <link rel="icon" type="image/x-icon" href="./favicon.ico">
 </head>
 <body class="has-header compare-page">

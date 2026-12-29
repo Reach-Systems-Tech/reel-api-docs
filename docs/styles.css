@@ -240,34 +240,72 @@ body.has-header .scalar-api-reference .section-container {
 
 /* ── Compare page ────────────────────────────────────────────────────────── */
 
+/* Scalar's own colours and fonts, so this page matches the version pages.
+   compare.html sets the mode class on <html>. */
+.light-mode {
+    color-scheme: light;
+    --cmp-bg: #fff;
+    --cmp-card: #fff;
+    --cmp-raised: #f6f6f6;
+    --cmp-border: #dfdfdf;
+    --cmp-text: #1b1b1b;
+    --cmp-muted: #666;
+    --cmp-breaking: #d98a8c;
+    --cmp-green: #176b3a;
+    --cmp-orange: #a84300;
+    --cmp-blue: #1f5fa8;
+    --cmp-yellow: #756000;
+    --cmp-red: #a51f23;
+}
+
+.dark-mode {
+    color-scheme: dark;
+    --cmp-bg: #0f0f0f;
+    --cmp-card: #1a1a1a;
+    --cmp-raised: #272727;
+    --cmp-border: #2d2d2d;
+    --cmp-text: #e7e7e7;
+    --cmp-muted: #a4a4a4;
+    --cmp-breaking: #8f3a3c;
+    --cmp-green: #00b648;
+    --cmp-orange: #ff8d4d;
+    --cmp-blue: #4eb3ec;
+    --cmp-yellow: #ffc90d;
+    --cmp-red: #ff7a78;
+}
+
 .compare-page {
-    background: #fafafa;
-    color: #222;
+    background: var(--cmp-bg);
+    color: var(--cmp-text);
 }
 
 .cmp {
+    font-family: ui-sans-serif, -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
     max-width: 1000px;
     margin: 0 auto;
     padding: 28px 24px 60px;
 }
 
 .cmp h1 {
+    font-weight: 600;
     font-size: 26px;
     margin: 0 0 16px;
 }
 
 .cmp h2 {
+    font-weight: 600;
     font-size: 20px;
     margin: 36px 0 8px;
 }
 
 .cmp h3 {
+    font-weight: 600;
     font-size: 16px;
     margin: 22px 0 8px;
 }
 
 .cmp h3 small {
-    color: #666;
+    color: var(--cmp-muted);
     font-weight: 400;
     margin-left: 8px;
 }
@@ -297,7 +335,7 @@ body.has-header .scalar-api-reference .section-container {
 .cmp-controls label {
     display: grid;
     gap: 4px;
-    color: #555;
+    color: var(--cmp-muted);
     font-size: 13px;
 }
 
@@ -305,16 +343,16 @@ body.has-header .scalar-api-reference .section-container {
     display: flex;
     align-items: center;
     gap: 8px;
-    color: #222;
+    color: var(--cmp-text);
     font-size: 14px;
     padding: 8px 0;
 }
 
 .cmp-controls select {
-    background: white;
-    border: 1px solid #bbb;
+    background: var(--cmp-card);
+    border: 1px solid var(--cmp-border);
     border-radius: 4px;
-    color: #222;
+    color: var(--cmp-text);
     font: inherit;
     font-size: 15px;
     min-width: 130px;
@@ -326,14 +364,14 @@ body.has-header .scalar-api-reference .section-container {
 }
 
 .cmp-hint {
-    color: #555;
+    color: var(--cmp-muted);
     font-size: 14px;
 }
 
 .cmp-note,
 .cmp-row {
-    background: white;
-    border: 1px solid #ddd;
+    background: var(--cmp-card);
+    border: 1px solid var(--cmp-border);
     border-radius: 6px;
     margin-bottom: 6px;
     padding: 10px 14px;
@@ -346,7 +384,7 @@ body.has-header .scalar-api-reference .section-container {
 }
 
 .cmp-note-breaking {
-    border-color: #d98a8c;
+    border-color: var(--cmp-breaking);
 }
 
 .cmp-tags {
@@ -358,7 +396,7 @@ body.has-header .scalar-api-reference .section-container {
 }
 
 .cmp-type {
-    color: #444;
+    color: var(--cmp-muted);
     font-weight: 500;
 }
 
@@ -375,8 +413,8 @@ body.has-header .scalar-api-reference .section-container {
 }
 
 .cmp-badge-quiet {
-    background: #eee;
-    color: #444;
+    background: var(--cmp-raised);
+    color: var(--cmp-muted);
 }
 
 .cmp-endpoints {
@@ -385,16 +423,17 @@ body.has-header .scalar-api-reference .section-container {
     gap: 2px 18px;
 }
 
-.cmp-get { color: #176b3a; }
-.cmp-put { color: #8a5200; }
-.cmp-post { color: #1f5fa8; }
-.cmp-patch { color: #5b3ea8; }
-.cmp-delete { color: #a51f23; }
+.cmp-get { color: var(--cmp-blue); }
+.cmp-put { color: var(--cmp-orange); }
+.cmp-post { color: var(--cmp-green); }
+.cmp-patch { color: var(--cmp-yellow); }
+.cmp-delete { color: var(--cmp-red); }
 
 li.cmp-row,
 .cmp-row summary {
     display: flex;
     flex-wrap: wrap;
+    align-items: baseline;
     justify-content: space-between;
     gap: 2px 18px;
 }
@@ -404,7 +443,7 @@ li.cmp-row,
 }
 
 .cmp-row summary::before {
-    color: #555;
+    color: var(--cmp-muted);
     content: "\25B8";
     margin-right: -8px;
 }
@@ -418,7 +457,7 @@ li.cmp-row,
 }
 
 .cmp-row-note {
-    color: #555;
+    color: var(--cmp-muted);
     font-size: 13px;
 }
 
@@ -430,19 +469,19 @@ li.cmp-row,
     display: grid;
     grid-template-columns: 84px 1fr;
     gap: 10px;
-    border-top: 1px solid #eee;
+    border-top: 1px solid var(--cmp-border);
     font-size: 14px;
     padding: 5px 0;
 }
 
 .cmp-level {
-    color: #555;
+    color: var(--cmp-muted);
     font-size: 13px;
     font-weight: 500;
 }
 
-.cmp-level-breaking { color: #a51f23; }
-.cmp-level-risky { color: #8a5200; }
+.cmp-level-breaking { color: var(--cmp-red); }
+.cmp-level-risky { color: var(--cmp-orange); }
 
 @media (max-width: 600px) {
     .cmp-note {
