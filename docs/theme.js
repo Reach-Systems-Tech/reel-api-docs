@@ -1,4 +1,4 @@
-/* Light or dark, and the switch for it in the header.
+/* Light or dark, the switch for it in the header, and the header's home link.
 
    Scalar draws the version pages. It keeps the reader's choice in localStorage
    under colorMode and follows the system without one. The landing and compare
@@ -72,9 +72,23 @@
         update();
     }
 
-    function addSwitch() {
+    /* The logo, wordmark and title open the landing page. Done here, not in the
+       HTML, so version pages already published get it too. */
+    function addHomeLink(header) {
+        var left = header.querySelector('.reach-header-left');
+        if (!left) return;
+        var link = document.createElement('a');
+        link.className = 'reach-home';
+        link.href = hasScalar() ? '../' : './';
+        link.title = 'Docs home';
+        link.append.apply(link, left.childNodes);
+        left.append(link);
+    }
+
+    function setupHeader() {
         var header = document.querySelector('.reach-header');
         if (!header) return;
+        addHomeLink(header);
         var actions = header.querySelector('.reach-header-actions');
         if (!actions) {
             actions = document.createElement('div');
@@ -96,9 +110,9 @@
     /* On the landing and compare pages <body> isn't there yet. */
     if (document.readyState === 'loading') {
         update();
-        document.addEventListener('DOMContentLoaded', addSwitch);
+        document.addEventListener('DOMContentLoaded', setupHeader);
     } else {
-        addSwitch();
+        setupHeader();
     }
     systemDark.addEventListener('change', update);
     /* Changed in another tab, or on another page before coming Back to this one. */
