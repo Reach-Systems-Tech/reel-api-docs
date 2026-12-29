@@ -112,6 +112,34 @@ body {
     background: rgba(255, 255, 255, 0.25);
 }
 
+.reach-theme-switch {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    box-sizing: border-box;
+    color: white;
+    cursor: pointer;
+    height: 32px;
+    padding: 6px;
+    transition: background 0.15s;
+    width: 32px;
+}
+
+.reach-theme-switch:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.reach-theme-switch svg {
+    display: block;
+    fill: none;
+    height: 18px;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+    width: 18px;
+}
+
 /* Offset page content for fixed header */
 body.has-header {
     padding-top: 48px;
@@ -628,6 +656,13 @@ li.cmp-row,
     .reach-header-actions {
         justify-content: center;
         flex-wrap: wrap;
+    }
+
+    /* Beside the title, so the buttons below still fit on one row. */
+    .reach-theme-switch {
+        position: absolute;
+        right: 12px;
+        top: 7px;
     }
 
     body.has-header {

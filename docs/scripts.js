@@ -50,6 +50,11 @@ function switchVersion(newVersion, currentVersion) {
  * Tries ../versions.json first (version subdir), then ./versions.json (root).
  */
 function loadVersions(currentVersion) {
+    /* From here so version pages already published get the light/dark switch too. */
+    var theme = document.createElement('script');
+    theme.src = '../theme.js';
+    document.head.append(theme);
+
     var paths = ['../versions.json', './versions.json'];
 
     function tryNext(i) {

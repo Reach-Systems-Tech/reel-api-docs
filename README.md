@@ -67,7 +67,7 @@ docs/
 ├── reel-command-r-wordmark.svg # Header wordmark (marketing artwork, do not redraw)
 ├── favicon.ico                 # Shared favicon
 ├── .nojekyll                   # Disables Jekyll processing
-├── theme.js                    # Light or dark, as Scalar does it (landing and compare pages)
+├── theme.js                    # Light or dark, and the switch for it in the header
 ├── index.html                  # Landing page (generated, see tools/doc_templates.py)
 ├── latest/index.html           # Redirects to the newest version
 ├── versions.json               # Master list of available versions
