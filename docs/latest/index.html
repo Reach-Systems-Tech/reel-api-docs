@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- A fixed address for the newest docs. Not a version: it only redirects. -->
+    <meta name="robots" content="noindex">
+    <title>ReelAPI v1 - latest</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+</head>
+<body>
+    <p id="message">Opening the latest version…</p>
+    <noscript><a href="../">Pick a version</a></noscript>
+    <script>
+        fetch('../versions.json')
+            .then(function (r) {
+                if (!r.ok) throw new Error(r.status);
+                return r.json();
+            })
+            .then(function (versions) {
+                // Keeps the part after #, so links to one endpoint work too.
+                window.location.replace('../' + versions[0] + '/' + window.location.hash);
+            })
+            .catch(function () {
+                document.getElementById('message').innerHTML =
+                    'Could not find the latest version. <a href="../">Pick a version</a>';
+            });
+    </script>
+</body>
+</html>
