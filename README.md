@@ -74,6 +74,7 @@ docs/
 ├── compare.html                # Compare page: notes and changes between two versions
 ├── compare.js                  # Compare page logic
 ├── release-notes.json          # Release notes of every version, for the landing and compare pages
+├── internal-endpoints.json     # Endpoints only Reach uses, for the compare page
 ├── vendor/
 │   ├── api-smart-diff/         # Vendored OpenAPI diff library (MIT)
 │   │   ├── VERSION
@@ -101,7 +102,21 @@ The notes are written in the private repository (`app/api/doc_spec/release_notes
 python3 -m tools.release_notes --docs-dir docs
 ```
 
+Endpoints only Reach uses are left out of the page's totals, and a checkbox shows them. Each `openapi.json` marks them with `x-reach-internal`, from the version after 1.6.2 on. Publishing updates `docs/internal-endpoints.json` from the newest marked spec, and keeps the endpoints no current version has:
+
+```bash
+python3 -m tools.internal_endpoints --docs-dir docs
+```
+
 To try the page locally, run `python3 -m http.server -d docs` and open <http://localhost:8000/compare.html>.
+
+### Changing Styles or Scripts
+
+The landing and compare pages link to their styles and scripts with a `?v=` taken from each file's content, so a browser doesn't pair a new page with an old script. Publishing updates it. After changing one of those files by hand, run this, or the pull request check fails:
+
+```bash
+python3 -m tools.asset_versions --docs-dir docs
+```
 
 ### Generating an Offline Archive Locally
 

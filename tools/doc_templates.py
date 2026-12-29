@@ -7,6 +7,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import List
 
+from tools.asset_versions import update_asset_versions
+
 SEMVER_RE = re.compile(r"^(\d+)(?:\.(\d+))?(?:\.(\d+))?")
 
 def version_sort_key(v: str) -> tuple[int, int, int]:
@@ -310,6 +312,7 @@ def load_versions_json(docs_dir: Path) -> List[str]:
 def ensure_landing_page(docs_dir: Path, cfg: DocConfig) -> None:
     docs_dir.mkdir(parents=True, exist_ok=True)
     (docs_dir / "index.html").write_text(render_landing_page_html(cfg), encoding="utf-8")
+    update_asset_versions(docs_dir)
 
 
 def write_version_page(docs_dir: Path, version: str, cfg: DocConfig) -> None:

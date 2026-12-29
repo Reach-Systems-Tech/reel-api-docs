@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Compare versions - ReelAPI v1</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="theme.js"></script>
+    <link rel="stylesheet" href="styles.css?v=ce20e03f5a">
+    <script src="theme.js?v=ebbe3aaae8"></script>
     <link rel="icon" type="image/x-icon" href="./favicon.ico">
 </head>
 <body class="has-header compare-page">
@@ -31,14 +31,16 @@
             <label>Compare with <select id="to"></select></label>
             <label class="cmp-check"><input type="checkbox" id="breaking-only"> Breaking changes only</label>
             <label class="cmp-check"><input type="checkbox" id="show-text"> Show changes to descriptions and examples</label>
+            <label class="cmp-check"><input type="checkbox" id="show-internal"> Show Reach internal endpoints</label>
         </div>
         <p class="cmp-summary" id="summary" role="status">Loading versions…</p>
         <section id="release-notes"></section>
         <section id="spec-changes"></section>
+        <section id="internal-changes"></section>
     </main>
 
-    <script src="vendor/api-smart-diff/api-smart-diff.min.js"></script>
-    <script src="compare.js"></script>
+    <script src="vendor/api-smart-diff/api-smart-diff.min.js?v=5a6672df96"></script>
+    <script src="compare.js?v=1704cd8486"></script>
     <script>
         setupComparePage();
     </script>

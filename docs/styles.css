@@ -605,6 +605,18 @@ li.cmp-row,
     font-size: 13px;
 }
 
+.cmp-row-note .cmp-badge-quiet {
+    margin-left: 10px;
+    white-space: nowrap;
+}
+
+.cmp-not-counted {
+    color: var(--page-muted);
+    display: block;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
 .cmp-row ul {
     margin-top: 6px;
 }

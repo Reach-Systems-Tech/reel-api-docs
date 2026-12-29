@@ -10,6 +10,11 @@
         fixed: 'Fixed',
         security: 'Security'
     };
+    /* Who calls a Reach internal endpoint, worded as on the version pages. */
+    var CALLER_BADGES = {
+        sys_admin: 'Sys admin only',
+        service_account: 'Service account only'
+    };
     /* api-smart-diff's change types, most serious first. */
     var LEVELS = [
         { type: 'breaking', label: 'Breaking' },
@@ -18,7 +23,7 @@
         { type: 'annotation', label: 'Text' }
     ];
 
-    var state = { versions: [], releases: [], result: null };
+    var state = { versions: [], releases: [], internal: {}, result: null };
     var specs = {};
     var latestRequest = 0;
 
@@ -131,16 +136,31 @@
     function compareSpecs(from, to) {
         var before = listOperations(from);
         var after = listOperations(to);
+        var changed = changedOperations(from, to, before, after);
+
+        /* The changes to Reach internal endpoints, or those to all others. */
+        function changesFor(internal) {
+            function belongs(name) {
+                return name in state.internal === internal;
+            }
+            return {
+                removed: Object.keys(before).filter(function (name) {
+                    return !(name in after) && belongs(name);
+                }),
+                added: Object.keys(after).filter(function (name) {
+                    return !(name in before) && belongs(name);
+                }),
+                changed: Object.fromEntries(Object.entries(changed).filter(function (entry) {
+                    return belongs(entry[0]);
+                }))
+            };
+        }
+
         return {
             before: before,
             after: after,
-            removed: Object.keys(before).filter(function (name) {
-                return !(name in after);
-            }),
-            added: Object.keys(after).filter(function (name) {
-                return !(name in before);
-            }),
-            changed: changedOperations(from, to, before, after)
+            client: changesFor(false),
+            internal: changesFor(true)
         };
     }
 
@@ -251,13 +271,20 @@
         return inRange;
     }
 
+    function rowNote(name, text) {
+        var caller = state.internal[name];
+        return el('span', 'cmp-row-note', caller
+            ? [text, el('span', 'cmp-badge-quiet', CALLER_BADGES[caller] || 'Reach internal')]
+            : text);
+    }
+
     function drawOperationList(title, names, summaries) {
         return [
             el('h3', '', title + ' (' + names.length + ')'),
             el('ul', 'cmp-list', names.map(function (name) {
                 return el('li', 'cmp-row', [
                     endpointName(name),
-                    el('span', 'cmp-row-note', summaries[name])
+                    rowNote(name, summaries[name])
                 ]);
             }))
         ];
@@ -274,7 +301,7 @@
         var details = el('details', 'cmp-row', [
             el('summary', '', [
                 endpointName(name),
-                el('span', 'cmp-row-note', counts.join(', '))
+                rowNote(name, counts.join(', '))
             ]),
             el('ul', '', changes.map(function (change) {
                 var level = LEVELS[change.level];
@@ -288,31 +315,28 @@
         return details;
     }
 
-    function drawSpecChanges(result, breakingOnly, showText) {
-        var section = byId('spec-changes');
-        section.replaceChildren(el('h2', '', 'Spec changes'));
-
-        if (result.removed.length) {
-            section.append.apply(
-                section,
-                drawOperationList('Removed endpoints', result.removed, result.before)
+    /* Adds one group of spec changes, the clients' or Reach's, to a section.
+       Returns whether there was anything to show. */
+    function drawChanges(section, result, changes, breakingOnly, showText) {
+        var lists = [];
+        if (changes.removed.length) {
+            lists = drawOperationList('Removed endpoints', changes.removed, result.before);
+        }
+        if (changes.added.length && !breakingOnly) {
+            lists = lists.concat(
+                drawOperationList('Added endpoints', changes.added, result.after)
             );
         }
-        if (result.added.length && !breakingOnly) {
-            section.append.apply(
-                section,
-                drawOperationList('Added endpoints', result.added, result.after)
-            );
-        }
+        section.append.apply(section, lists);
 
-        var rows = Object.keys(result.changed)
+        var rows = Object.keys(changes.changed)
             .map(function (name) {
-                var changes = result.changed[name].filter(function (change) {
+                var shown = changes.changed[name].filter(function (change) {
                     var type = LEVELS[change.level].type;
                     if (breakingOnly) return type === 'breaking';
                     return showText || type !== 'annotation';
                 });
-                return { name: name, changes: changes };
+                return { name: name, changes: shown };
             })
             .filter(function (row) {
                 return row.changes.length;
@@ -332,12 +356,32 @@
                 section.append(drawChanged(row.name, row.changes));
             });
         }
-        if (section.children.length === 1) {
+        return lists.length + rows.length > 0;
+    }
+
+    function drawSpecChanges(result, breakingOnly, showText) {
+        var section = byId('spec-changes');
+        section.replaceChildren(el('h2', '', 'Spec changes'));
+        if (!drawChanges(section, result, result.client, breakingOnly, showText)) {
             section.append(
                 el('p', '', breakingOnly
                     ? 'No breaking changes.'
                     : 'No endpoints or fields were added, removed or changed.')
             );
+        }
+    }
+
+    function drawInternalChanges(result, breakingOnly, showText) {
+        var section = byId('internal-changes');
+        section.replaceChildren();
+        if (!byId('show-internal').checked) return;
+        section.append(
+            el('h2', '', 'Reach internal'),
+            el('p', 'cmp-hint', 'Reach staff and paired Power Sheaves use these endpoints. ' +
+                'Client applications don’t need them.')
+        );
+        if (!drawChanges(section, result, result.internal, breakingOnly, showText)) {
+            section.append(el('p', '', breakingOnly ? 'No breaking changes.' : 'No changes.'));
         }
     }
 
@@ -348,16 +392,30 @@
                 if (affects(note, result.before)) breakingNotes += 1;
             });
         });
-        var breakingEndpoints = Object.keys(result.changed).filter(function (name) {
-            return result.changed[name][0].level === 0;
+        var client = result.client;
+        var breakingEndpoints = Object.keys(client.changed).filter(function (name) {
+            return client.changed[name][0].level === 0;
         }).length;
         byId('summary').replaceChildren(
             'From ' + result.from + ' to ' + result.to + ': ',
             el('b', '', plural(breakingNotes, 'breaking release note')),
-            '. In the spec, ' + plural(result.removed.length, 'endpoint') + ' removed, ' +
+            '. In the spec, ' + plural(client.removed.length, 'endpoint') + ' removed, ' +
                 breakingEndpoints + ' changed in a breaking way and ' +
-                result.added.length + ' added.'
+                client.added.length + ' added.'
         );
+
+        var internal = result.internal;
+        var notCounted = internal.removed.length + internal.added.length +
+            Object.keys(internal.changed).filter(function (name) {
+                return LEVELS[internal.changed[name][0].level].type !== 'annotation';
+            }).length;
+        if (notCounted) {
+            byId('summary').append(
+                el('span', 'cmp-not-counted', 'Not counted: changes to ' +
+                    plural(notCounted, 'Reach internal endpoint') +
+                    ', which client applications don’t need.')
+            );
+        }
     }
 
     function draw() {
@@ -367,6 +425,7 @@
         byId('show-text').disabled = breakingOnly;
         drawSummary(result, drawNotes(result, breakingOnly));
         drawSpecChanges(result, breakingOnly, byId('show-text').checked);
+        drawInternalChanges(result, breakingOnly, byId('show-text').checked);
     }
 
     /* ── Page ────────────────────────────────────────────────────────────── */
@@ -376,6 +435,7 @@
         byId('summary').replaceChildren(text);
         byId('release-notes').replaceChildren();
         byId('spec-changes').replaceChildren();
+        byId('internal-changes').replaceChildren();
     }
 
     function run() {
@@ -426,16 +486,22 @@
             /* The comparison still works without the notes. */
             fetchJson('release-notes.json').catch(function () {
                 return [];
+            }),
+            /* Without this list every endpoint counts. */
+            fetchJson('internal-endpoints.json').catch(function () {
+                return {};
             })
         ])
             .then(function (loaded) {
                 state.versions = loaded[0];
                 state.releases = loaded[1];
+                state.internal = loaded[2];
                 var latest = state.versions[0];
                 fillSelect(byId('from'), query.get('from'), state.versions[1] || latest);
                 fillSelect(byId('to'), query.get('to'), latest);
                 byId('breaking-only').addEventListener('change', draw);
                 byId('show-text').addEventListener('change', draw);
+                byId('show-internal').addEventListener('change', draw);
                 run();
             })
             .catch(function (err) {
