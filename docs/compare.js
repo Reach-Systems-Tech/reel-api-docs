@@ -432,6 +432,7 @@
 
     function showMessage(text) {
         state.result = null;
+        byId('download').disabled = true;
         byId('summary').replaceChildren(text);
         byId('release-notes').replaceChildren();
         byId('spec-changes').replaceChildren();
@@ -464,6 +465,7 @@
                     return compareVersions(version, from) > 0 && compareVersions(version, to) <= 0;
                 });
                 state.result = result;
+                byId('download').disabled = false;
                 draw();
             })
             .catch(function (err) {
@@ -479,7 +481,38 @@
         select.addEventListener('change', run);
     }
 
+    function drawOnChange() {
+        ['breaking-only', 'show-text', 'show-internal'].forEach(function (id) {
+            byId(id).addEventListener('change', draw);
+        });
+    }
+
+    function download() {
+        var button = byId('download');
+        button.disabled = true;
+        window.downloadComparison({
+            result: state.result,
+            releases: state.releases,
+            internal: state.internal
+        })
+            .catch(function (err) {
+                window.alert('The download failed: ' + err.message);
+            })
+            .then(function () {
+                /* Off while another comparison is loading. */
+                button.disabled = !state.result;
+            });
+    }
+
     window.setupComparePage = function () {
+        /* An offline copy carries its comparison (compare-offline.js). */
+        if (window.savedComparison) {
+            Object.assign(state, window.savedComparison);
+            drawOnChange();
+            draw();
+            return;
+        }
+
         var query = new URLSearchParams(window.location.search);
         Promise.all([
             fetchJson('versions.json'),
@@ -499,9 +532,8 @@
                 var latest = state.versions[0];
                 fillSelect(byId('from'), query.get('from'), state.versions[1] || latest);
                 fillSelect(byId('to'), query.get('to'), latest);
-                byId('breaking-only').addEventListener('change', draw);
-                byId('show-text').addEventListener('change', draw);
-                byId('show-internal').addEventListener('change', draw);
+                drawOnChange();
+                byId('download').addEventListener('click', download);
                 run();
             })
             .catch(function (err) {

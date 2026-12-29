@@ -73,6 +73,7 @@ docs/
 ├── versions.json               # Master list of available versions
 ├── compare.html                # Compare page: notes and changes between two versions
 ├── compare.js                  # Compare page logic
+├── compare-offline.js          # Saves a comparison as one offline HTML file
 ├── release-notes.json          # Release notes of every version, for the landing and compare pages
 ├── internal-endpoints.json     # Endpoints only Reach uses, for the compare page
 ├── vendor/
@@ -95,6 +96,8 @@ docs/
 `docs/compare.html?from=1.3.20&to=1.6.2` compares two published versions in the browser. It loads both `openapi.json` files and finds the changes with the vendored [api-smart-diff](https://github.com/udamir/api-smart-diff), and lists the release notes of every version in between.
 
 The landing page and the header of every version page link to it. `scripts.js` adds the header link, so version pages already published have it too.
+
+Download Offline Copy saves the comparison on screen as one HTML file. The browser builds it (`compare-offline.js`), so nothing is stored here per pair of versions.
 
 The notes are written in the private repository (`app/api/doc_spec/release_notes.yaml`) and arrive in each `openapi.json` as `x-release-notes`. Publishing copies them from the newest spec into `docs/release-notes.json`:
 
