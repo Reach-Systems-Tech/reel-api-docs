@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Compare versions - ReelAPI v1</title>
-    <link rel="stylesheet" href="styles.css?v=a010621176">
+    <link rel="stylesheet" href="styles.css?v=e6f9ec0d7a">
     <script src="theme.js?v=0134a3ee4e"></script>
     <link rel="icon" type="image/x-icon" href="./favicon.ico">
 </head>
@@ -20,15 +20,16 @@
             <div class="reach-header-title">ReelAPI v1 Documentation</div>
         </div>
         <div class="reach-header-actions">
-            <a class="reach-offline-download" href="./">Docs Home</a>
+            <button type="button" class="reach-offline-download" id="download" data-online-only disabled>Download Offline Copy</button>
+            <a class="reach-offline-download" id="docs-home" href="./">Docs Home</a>
         </div>
     </div>
 
     <main class="cmp">
         <h1>Compare versions</h1>
         <div class="cmp-controls">
-            <label>Your version <select id="from"></select></label>
-            <label>Compare with <select id="to"></select></label>
+            <label data-online-only>Your version <select id="from"></select></label>
+            <label data-online-only>Compare with <select id="to"></select></label>
             <label class="cmp-check"><input type="checkbox" id="breaking-only"> Breaking changes only</label>
             <label class="cmp-check"><input type="checkbox" id="show-text"> Show changes to descriptions and examples</label>
             <label class="cmp-check"><input type="checkbox" id="show-internal"> Show Reach internal endpoints</label>
@@ -39,8 +40,9 @@
         <section id="internal-changes"></section>
     </main>
 
-    <script src="vendor/api-smart-diff/api-smart-diff.min.js?v=5a6672df96"></script>
-    <script src="compare.js?v=1704cd8486"></script>
+    <script src="vendor/api-smart-diff/api-smart-diff.min.js?v=5a6672df96" data-online-only></script>
+    <script src="compare-offline.js?v=69eb834062" data-online-only></script>
+    <script src="compare.js?v=eee8f534b8"></script>
     <script>
         setupComparePage();
     </script>
