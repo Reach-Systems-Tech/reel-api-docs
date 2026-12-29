@@ -33,10 +33,22 @@ body {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-.reach-header-left {
+.reach-header-left,
+.reach-home {
     display: flex;
     align-items: center;
     gap: 12px;
+}
+
+.reach-home {
+    color: inherit;
+    text-decoration: none;
+}
+
+.reach-home:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid white;
+    outline-offset: 4px;
 }
 
 .reach-header-logo {
